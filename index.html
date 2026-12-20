@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Histamine-check</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2c323b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Histamine">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="Nederlandstalige opzoektool voor histamine-intolerantie en MCAS. Typ een ingrediënt, E-nummer of plak een etiket en zie direct of het goed verdragen wordt, met kleurlabel, uitleg en bereidingstips. Werkt als een voedingsmiddelenlijst of allergie-checker met recent en vaakst opgezocht.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef0f3,#15171a);--ink:light-dark(#1d2127,#e9ebee);--mute:light-dark(#646b75,#9aa1ab);
@@ -15,7 +23,7 @@
 --acc:#3b6fe0;
 --s0:light-dark(#1e8a4c,#4cc983);--s1:light-dark(#b07800,#f0b93a);--s2:light-dark(#d4520b,#ff8a4c);--s3:light-dark(#c0262d,#ff6a6f);--sq:light-dark(#6b7780,#a3adb4)}
 :root[data-theme=light]{color-scheme:light}
-.ic{font-family:'Noto Color Emoji','Segoe UI Emoji','Apple Color Emoji',sans-serif;line-height:1}:root[data-theme=dark]{color-scheme:dark}
+.ic{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -43,7 +51,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:80
 .sub{margin:0 0 16px;color:var(--mute);font-size:15px}
 .searchbox{position:relative}
 #q{width:100%;font-size:17px;padding:12px 44px 12px 46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 16px #0000000f}
-.searchbox::before{content:'🔎';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;font-family:'Noto Color Emoji',sans-serif;pointer-events:none}
+.searchbox::before{content:'🔎';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;pointer-events:none}
 #q::-webkit-search-cancel-button{display:none}
 #q:focus{outline:3px solid var(--acc);outline-offset:2px}
 #clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:#5b6b62;font-size:22px;cursor:pointer;border-radius:10px;display:none}
@@ -67,7 +75,8 @@ h2:first-child{margin-top:4px}
 .row:hover{border-color:var(--mute)}
 .tile{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--g,#8a94a3) 22%,var(--card));position:relative;flex:none}
 .tile::after{content:'';position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--card);background:var(--sc,var(--sq))}
-.row b{display:block;font-weight:600}
+.row b{display:block;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.row{grid-template-columns:auto minmax(0,1fr);row-gap:6px}.row .pill{grid-column:2;justify-self:start;font-size:12.5px;padding:3px 9px}.row .tile{grid-row:span 2}}
 .row .en{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;background:var(--sq)}
 .p0{background:var(--s0)}.p1{background:var(--s1)}.p2{background:var(--s2)}.p3{background:var(--s3)}
@@ -93,6 +102,7 @@ h2:first-child{margin-top:4px}
 .tips li{margin:4px 0}
 .mybtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .mybtns button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600;min-height:44px}
+.mybtns .btn{background:var(--band);color:var(--bandInk);border-color:var(--band)}.mybtns .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
 .mybtns button[aria-pressed=true].ok{border-color:var(--s0);background:color-mix(in srgb,var(--s0) 15%,var(--bg))}
 .mybtns button[aria-pressed=true].twijfel{border-color:var(--s1);background:color-mix(in srgb,var(--s1) 15%,var(--bg))}
 .mybtns button[aria-pressed=true].nee{border-color:var(--s3);background:color-mix(in srgb,var(--s3) 15%,var(--bg))}
@@ -110,7 +120,7 @@ summary{cursor:pointer;font-weight:600}
 .sbar i{display:block;height:100%}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lrow .m{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.lrow button{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lrow>span>button{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 /* vraag */
 .answer{white-space:normal;background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px}
 .answer p{margin:.4em 0}.answer ul{margin:.3em 0;padding-left:1.2em}
@@ -133,6 +143,13 @@ select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;backgro
 .th .ic{font-size:40px}
 .th b{font-size:16px;line-height:1.2}
 .th small{color:var(--mute);font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.th{min-height:0;padding:10px 6px 9px;border-radius:16px;align-items:center;justify-content:flex-start;text-align:center;gap:4px}.th .ic{font-size:30px}.th b{font-size:13.5px}.th small,.th br{display:none}.sec{margin:20px 0 8px;font-size:18px}}
+.cta{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 14px;padding:14px 16px;border:0;border-radius:18px;background:var(--band);color:var(--bandInk);text-align:left;cursor:pointer;font:inherit}
+.cta .ic{font-size:30px;line-height:1}.cta b{display:block;font-size:17px}.cta small{opacity:.8;font-size:14px}.cta .arr{margin-left:auto;font-size:22px;opacity:.8}
+.swap{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--s0) 10%,var(--card));border:1px solid color-mix(in srgb,var(--s0) 35%,var(--line))}
+.swap h3{margin:0 0 8px;font-size:15px}.swap p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lrow .swap{grid-column:1/-1;margin:4px 0 0;padding:8px 10px}.lrow .swap .chip{font-size:13.5px}
+.infolink{display:flex;align-items:center;gap:10px;width:100%;margin:22px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-weight:600;text-align:left}.infolink .arr{margin-left:auto;color:var(--mute)}
 .thead{border-radius:22px;padding:18px;background:color-mix(in srgb,var(--c) 26%,var(--card));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
 .thead h2{font-size:clamp(26px,5vw,36px);margin:4px 0 6px;line-height:1.05}
 .thead .back{background:var(--card);color:var(--ink)}
@@ -174,18 +191,12 @@ nav+x{}
 .thermo .tube{flex:1;height:22px;border-radius:11px;background:linear-gradient(90deg,#2f8fd8 0 25%,#e0a019 25% 60%,var(--s3) 60%);position:relative}
 .thermo .tube b{position:absolute;top:26px;font-size:12px;color:var(--mute);font-weight:500;transform:translateX(-50%)}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:8px 0 6px}
+.hero{padding:4px 0 0}
 .hero h1{font-size:clamp(34px,7vw,52px);line-height:1.02;margin:0 0 10px;letter-spacing:-.025em;font-weight:800}
 .hero h1 span{background:linear-gradient(transparent 62%,color-mix(in srgb,#f0b93a 55%,transparent) 62%)}
 .hero p{margin:0 0 12px;color:var(--mute);font-size:17px}
 .hl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
 .hl span{display:inline-flex;align-items:center;gap:6px}
-.collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.collage button{aspect-ratio:1;border:0;border-radius:22px;font-size:clamp(28px,5vw,40px);display:grid;place-items:center;cursor:pointer;position:relative;background:color-mix(in srgb,var(--g) 24%,var(--card));transform:rotate(var(--r))}
-.collage button:hover{transform:rotate(0) scale(1.06)}
-.collage button::after{content:'';position:absolute;right:8%;bottom:8%;width:22%;height:22%;border-radius:50%;background:var(--sc);border:3px solid var(--card)}
-.collage small{position:absolute;left:0;right:0;bottom:-20px;font-size:13px;color:var(--mute);font-family:Figtree,sans-serif}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.collage{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;order:-1}.collage button{border-radius:16px}.collage button:nth-child(n+7){display:none}}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 12px;font-size:15px}
 .crumbs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;min-height:40px;display:inline-flex;gap:6px;align-items:center}
 .crumbs button:hover{border-color:var(--mute)}
@@ -208,7 +219,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
  </div>
  <nav id="tabs" aria-label="Hoofdmenu"><div class="wrap navin">
    <button data-t="zoek" aria-current="page"><span class="ic">🏠</span><span>Home</span></button>
-   <button data-t="etiket"><span class="ic">🏷️</span><span>Etiket</span></button>
+   <button data-t="etiket"><span class="ic">🍽️</span><span>Check</span></button>
    <button data-t="blader"><span class="ic">🗂️</span><span>Bladeren</span></button>
    <button data-t="mijn"><span class="ic">⭐</span><span>Mijn</span></button>
    <button data-t="uitleg"><span class="ic">💡</span><span>Uitleg</span></button>
@@ -218,14 +229,12 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
  <section id="t-zoek">
   <div id="crumbs" class="crumbs" hidden></div>
   <div id="home">
-   <div class="hero"><div><h1>Kan ik dit <span>eten?</span></h1><p>Zoek een ingrediënt, check een etiket of kijk per maaltijd wat past bij histamine-intolerantie en MCAS.</p>
-    <div class="hl"><span><span class="dot d0"></span>goed</span><span><span class="dot d1"></span>matig</span><span><span class="dot d2"></span>vermijden</span><span><span class="dot d3"></span>sterk vermijden</span></div></div>
-    <div class="collage ic" id="collage"></div></div>
+   <button class="cta" id="toCheck"><span class="ic">🍽️</span><span><b>Check een maaltijd of etiket</b><small>Typ alle ingrediënten tegelijk</small></span><span class="arr">›</span></button>
+   <div class="hero">    <div class="hl"><span><span class="dot d0"></span>goed</span><span><span class="dot d1"></span>matig</span><span><span class="dot d2"></span>vermijden</span><span><span class="dot d3"></span>sterk vermijden</span></div></div>
    <div id="recentBox"><h2>Recent opgezocht</h2><div class="chips" id="recent"></div></div>
    <div id="topBox"><h2>Vaakst opgezocht</h2><div class="chips" id="top"></div></div>
    <div id="themes"></div>
-   <h2>Goed om te weten</h2>
-   <div class="infos" id="homeRules"></div>
+   <button class="infolink" id="toInfo"><span class="ic">💡</span>Goed om te weten: vers, restjes, etiketten<span class="arr">›</span></button>
   </div>
   <div id="results" hidden><p class="muted small" id="rcount"></p><div class="list" id="rlist"></div></div>
   <div id="detail" hidden></div>
@@ -233,10 +242,13 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
  </section>
 
  <section id="t-etiket" hidden>
-  <h2>Etiket checken</h2>
-  <p class="muted">Plak of typ de ingrediëntenlijst van een verpakking. Elk ingrediënt wordt opgezocht en je ziet meteen wat er niet in past.</p>
-  <textarea id="lbl" placeholder="Bijv.: tarwebloem, water, zonnebloemolie, suiker, gist, zout, conserveermiddel (kaliumsorbaat), aroma"></textarea>
-  <div class="mybtns"><button class="btn" id="lblGo">Check etiket</button><button class="btn ghost" id="lblEx">Voorbeeld</button></div>
+  <h2>Maaltijd of etiket checken</h2>
+  <p class="muted">Typ de ingrediënten van je maaltijd, of plak de ingrediëntenlijst van een verpakking. Je ziet meteen wat er niet in past en wat je in plaats daarvan kunt gebruiken.</p>
+  <textarea id="lbl" enterkeyhint="done" placeholder="Bijv.: pasta, tomatensaus, parmezaan, basilicum, olijfolie"></textarea>
+  <div class="mybtns"><button class="btn" id="lblGo">Check</button><button class="btn ghost" id="ocrBtn" hidden>📷 Foto van etiket</button><button class="btn ghost" id="lblEx">Voorbeeld maaltijd</button><button class="btn ghost" id="lblEx2">Voorbeeld etiket</button></div>
+  <input type="file" id="ocrFile" accept="image/*" hidden>
+  <p class="small muted" id="ocrMsg" role="status" aria-live="polite"></p>
+  <p class="small muted" id="ocrTip" hidden>Tip voor iPhone: lukt de foto niet goed? Open de foto, houd je vinger op de tekst, kies "Kopieer" en plak hem hierboven.</p>
   <div id="lblOut"></div>
  </section>
 
@@ -289,6 +301,12 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
    <li><a href="https://www.mastzellaktivierung.info/de/" rel="noopener">mastzellaktivierung.info</a> (SIGHI, MCAS)</li>
    <li><a href="https://www.histaminintoleranz.ch/de/einleitung_kurzfassung.html" rel="noopener">histaminintoleranz.ch</a> (SIGHI, HIT)</li>
    <li>Kookboek: Heinz Lamprecht, <i>Mastzellenfreundliche und histaminarme Küche</i> (ook in het Engels: <i>Mast-Cell-Friendly and Low-Histamine Cooking</i>), 180+ recepten die ook rekening houden met liberatoren.</li>
+  </ul>
+  <h2>Als app op je telefoon</h2>
+  <ul class="rules">
+   <li><b>iPhone</b>Open de site in Safari, tik op de deelknop (vierkantje met pijl) en kies "Zet op beginscherm".</li>
+   <li><b>Android</b>Open de site in Chrome, tik op ⋮ rechtsboven en kies "Toevoegen aan startscherm" of "App installeren".</li>
+   <li><b>Ook zonder internet</b>Heb je de site één keer geopend, dan werkt hij daarna ook offline, bijvoorbeeld in de supermarkt.</li>
   </ul>
   <h2>Let op</h2>
   <p class="small muted">Deze tool vervangt geen arts of diëtist. Verdraagbaarheid verschilt per persoon, per hoeveelheid en per dag. De scores gelden voor het pure ingrediënt zonder toevoegingen. Salicylaten zijn niet meegenomen. Bron: SIGHI Food Compatibility List (2023-04-01) en SIGHI-folder (2021), © SIGHI / Heinz Lamprecht; Nederlandse vertaling en bereidingstips zijn een eigen bewerking voor persoonlijk gebruik.</p>
@@ -361,7 +379,7 @@ const FLAGTIP={'H!':'Bederft snel: binnen een dag gebruiken of meteen invriezen.
 
 // ---------- iconen
 const ICONS=[
-[/^tomaat|tomatensap|ketchup/,'🍅'],[/avocado/,'🥑'],[/aubergine/,'🍆'],[/wortel|peen|pastinaak/,'🥕'],[/knoflook|daslook/,'🧄'],[/^ui|witte ui|ui$|prei|bieslook/,'🧅'],[/broccoli/,'🥦'],[/(^|[ ,])sla|kropsla|bladsla|ijsbergsla|andijvie|veldsla|rucola|spinazie|paksoi|kool|witlof|snijbiet|tuinkers/,'🥬'],[/komkommer|augurk|courgette/,'🥒'],[/ma[iï]s|polenta|cornflakes/,'🌽'],[/zoete aardappel|yam/,'🍠'],[/aardappel|krieler/,'🥔'],[/paddenstoel|champignon|eekhoorn|morielje/,'🍄'],[/pinda|cashew|tijgernoot|aardamandel/,'🥜'],[/kastanje|walnoot|hazelnoot|amandel|paranoot|macadamia|pistache|pijnboom|noten/,'🌰'],[/paprika \(zoet\)|^peper \(heet|chili|rode peper|cayenne/,'🌶️'],[/olij(f|ven)/,'🫒'],[/bonen|erwten|linzen|peulvrucht|soja|kikkererwt|edamame|tofu|taug|peultje/,'🫘'],[/biet/,'🟣'],[/pompoen|kalebas|merg|butternut/,'🎃'],[/asperge|selderij|venkel|artisjok|bamboe|radijs|rettich|raap|koolrabi/,'🥗'],
+[/^tomaat|tomatensap|ketchup/,'🍅'],[/avocado/,'🥑'],[/aubergine/,'🍆'],[/wortel|peen|pastinaak/,'🥕'],[/knoflook|daslook/,'🧄'],[/^ui|witte ui|ui$|prei|bieslook/,'🧅'],[/broccoli/,'🥦'],[/(^|[ ,])sla($|[ ,])|kropsla|bladsla|ijsbergsla|andijvie|veldsla|rucola|spinazie|paksoi|kool|witlof|snijbiet|tuinkers/,'🥬'],[/komkommer|augurk|courgette/,'🥒'],[/ma[iï]s|polenta|cornflakes/,'🌽'],[/zoete aardappel|yam/,'🍠'],[/aardappel|krieler/,'🥔'],[/paddenstoel|champignon|eekhoorn|morielje/,'🍄'],[/pinda|cashew|tijgernoot|aardamandel/,'🥜'],[/kastanje|walnoot|hazelnoot|amandel|paranoot|macadamia|pistache|pijnboom|noten/,'🌰'],[/paprika \(zoet\)|^peper \(heet|chili|rode peper|cayenne/,'🌶️'],[/olij(f|ven)/,'🫒'],[/bonen|erwten|linzen|peulvrucht|soja|kikkererwt|edamame|tofu|taug|peultje/,'🫘'],[/biet/,'🟣'],[/pompoen|kalebas|merg|butternut/,'🎃'],[/asperge|selderij|venkel|artisjok|bamboe|radijs|rettich|raap|koolrabi/,'🥗'],
 [/aardbei/,'🍓'],[/kers|kriek|morel/,'🍒'],[/perzik|nectarine|abrikoos/,'🍑'],[/ananas/,'🍍'],[/mango/,'🥭'],[/banaan/,'🍌'],[/citroen|limoen/,'🍋'],[/sinaasappel|mandarijn|citrus|grapefruit/,'🍊'],[/appel(?!azijn)/,'🍏'],[/peer/,'🍐'],[/druif|rozijn/,'🍇'],[/watermeloen/,'🍉'],[/meloen/,'🍈'],[/bes$|bessen|bes,|braam|framboos|cranberry|aronia|vossenbes|goji|duindoorn/,'🫐'],[/kiwi/,'🥝'],[/kokos/,'🥥'],[/dadel|vijg|pruim|kweepeer|granaatappel|lychee|kaki|papaja|guave|passievrucht|drakenvrucht|pitaya|carambola|cactusvijg|rabarber|rozenbottel|acerola|sharon|tamarillo|moerbei|nashi/,'🍑'],
 [/honing/,'🍯'],[/siroop|suiker|dextrose|glucose|fructose|zoetstof|stevia|xylitol|sorbitol|sucrose|maltose|lactose|karamel/,'🍬'],[/chocolade|cacao|chocola/,'🍫'],[/marsepein|drop/,'🍬'],
 [/kaas|mozzarella|mascarpone|ricotta|feta|cheddar|roquefort|fontina|kwark/,'🧀'],[/boter|margarine|reuzel/,'🧈'],[/melk|room|karnemelk|wei|kefir|yoghurt|drank, (haver|rijst|soja)/,'🥛'],[/^ei|eigeel|eiwit|kwartelei/,'🥚'],
@@ -394,7 +412,7 @@ const THEMES=[
   ideas:['Kip-traybake met aardappel, wortel, pastinaak en rozemarijn','Kabeljauw uit de vriezer, in de oven, met broccoli en aardappelpuree','Pasta met "nomato"-saus van rode biet, wortel en pompoen','Risotto met zelfgetrokken bouillon, courgette en mascarpone','Zoete aardappel uit de oven met kalkoenreepjes en paksoi']},
  {k:'snack',s:0,ic:'🍏',t:'Snacks & tussendoor',intro:'Fruit, de juiste noten en rauwkost zijn je beste vrienden. Chocolade en de meeste noten niet.',
   good:[258,268,272,303,307,286,110,132,137,126,95,346,173,186,165,276,281],mid:[125,131,127,900,897],bad:[135,139,899,264,336,896],
-  tips:['Veilige noten: macadamia, pistache en paranoot. Pinda, walnoot en cashew liever niet.','Chips naturel (aardappel, olie, zout) zijn qua ingrediënten oké. Smaakjes bevatten vaak gistextract, glutamaat of tomaat: gebruik "Etiket checken".'],
+  tips:['Veilige noten: macadamia, pistache en paranoot. Pinda, walnoot en cashew liever niet.','Chips naturel (aardappel, olie, zout) zijn qua ingrediënten oké. Smaakjes bevatten vaak gistextract, glutamaat of tomaat: gebruik "Check maaltijd of etiket".'],
   ideas:['Appelpartjes met een paar macadamianoten','Rauwkost met een dip van roomkaas en verse kruiden','Rijstwafel met kwark en honing','Gepofte kastanjes uit de oven']},
  {k:'zoet',s:0,ic:'🍰',t:'Toetjes & zoet',intro:'Room, mascarpone, kwark en goed fruit maken bijna elk toetje mogelijk. Cacao, chocolade en rood fruit zoals aardbei en framboos niet.',
   good:[14,25,34,38,258,260,268,272,313,303,374,380,364,276,342,1,385],mid:[900,897,427,44],bad:[899,275,336,327,317,264,301,139],
@@ -519,7 +537,7 @@ function search(q,limit=40){q=norm(q);if(!q)return[];const r=[];const seen=new S
 function title(e){return e.nl||e.en}
 function myOf(e){return LS.get('my',{})[e.id]}
 function pill(c){const s=SC[c]||SC['?'];return `<span class="pill ${s[1]}">${esc(s[0])}</span>`}
-function rowHtml(e){const m=myOf(e);return `<button class="row" data-id="${e.id}"><span class="tile ic" style="--g:${gcolOf(e)};--sc:${SCV[e.c]}">${iconOf(e)}</span><span><b>${esc(title(e))}${m?` <span class="me ${m.s}">${esc(MY[m.s])}</span>`:''}</b><span class="en">${esc(e.nl?e.en:e.cat)}</span></span>${pill(e.c)}</button>`}
+function rowHtml(e){const m=myOf(e);return `<button class="row" data-id="${e.id}"><span class="tile ic" style="--g:${gcolOf(e)};--sc:${SCV[e.c]}">${iconOf(e)}</span><span><b>${esc(title(e))}${m?` <span class="me ${m.s}">${esc(MY[m.s])}</span>`:''}</b>${e.nl?'':`<span class="en">${esc(e.cat)}</span>`}</span>${pill(e.c)}</button>`}
 
 // ---------- tabs
 function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='mijn')renderMine();if(t==='blader')renderBrowse()}
@@ -534,7 +552,8 @@ function renderHome(){
  const cnt=LS.get('count',{});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([i])=>BYID[i]).filter(Boolean);
  $('topBox').hidden=top.length<2;$('top').innerHTML=top.map(chip).join('');
 }
-function chip(e){return `<button class="chip" data-id="${e.id}"><span class="ci ic" style="--g:${gcolOf(e)};--sc:${SCV[e.c]}">${iconOf(e)}</span>${esc(title(e).length<26?title(e):title(e).split(', ')[0])}</button>`}
+function shortName(e){const t=title(e);if(t.length<26)return t;let d=0;for(let i=0;i<t.length;i++){const c=t[i];if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);else if(c===','&&d===0)return t.slice(0,i)}return t}
+function chip(e){return `<button class="chip" data-id="${e.id}"><span class="ci ic" style="--g:${gcolOf(e)};--sc:${SCV[e.c]}">${iconOf(e)}</span>${esc(shortName(e))}</button>`}
 function onType(){const v=qEl.value;$('clr').style.display=v?'block':'none';
  if(!norm(v)){if(location.hash==='#zoeken')go('home');return}
  if(location.hash!=='#zoeken'){FROM=location.hash.slice(1)||'home';location.hash='zoeken'}else{doSearch();crumbs([['Zoeken: '+qEl.value]])}}
@@ -544,14 +563,16 @@ function doSearch(){const v=qEl.value;$('clr').style.display=v?'block':'none';
  $('rcount').textContent=r.length?`${r.length===40?'40+':r.length} resultaten`:'Niets gevonden. Probeer een ander woord, de Engelse naam of een E-nummer.';
  $('rlist').innerHTML=r.map(rowHtml).join('')}
 qEl.addEventListener('input',onType);
-qEl.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const f=$('rlist').querySelector('.row');if(f&&!$('results').hidden)openItem(+f.dataset.id)}});
+qEl.setAttribute('enterkeyhint','search');
+qEl.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();const rows=$('rlist').querySelectorAll('.row');if(rows.length===1&&!$('results').hidden)openItem(+rows[0].dataset.id);qEl.blur()}});
+$('results').addEventListener('touchstart',()=>{if(document.activeElement===qEl)qEl.blur()},{passive:true});
 $('clr').addEventListener('click',()=>{qEl.value='';$('clr').style.display='none';go('home');qEl.focus()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-id]');if(b&&!ev.target.closest('.mybtns'))openItem(+b.dataset.id)});
 // ---------- navigatie (hash: werkt met browser- en muisknop terug)
-let FROM='home';const LABEL={home:'Home',zoeken:'Zoekresultaten',etiket:'Etiket',blader:'Bladeren',mijn:'Mijn lijst',uitleg:'Uitleg',vraag:'Vraag'};
+let FROM='home';const LABEL={home:'Home',zoeken:'Zoekresultaten',etiket:'Check',blader:'Bladeren',mijn:'Mijn lijst',uitleg:'Uitleg',vraag:'Vraag'};
 function cur(){return location.hash.slice(1)||'home'}
 function go(h){if(cur()===h)route();else location.hash=h}
-function openItem(id){FROM=cur().startsWith('item-')?FROM:cur();go('item-'+id)}
+function openItem(id){if(document.activeElement===qEl)qEl.blur();FROM=cur().startsWith('item-')?FROM:cur();go('item-'+id)}
 function crumbs(parts){const c=$('crumbs');c.hidden=false;c.innerHTML=`<button data-go="home"><span class="ic">🏠</span>Home</button>`+parts.map(([l,h])=>`<span class="sep">›</span>`+(h?`<button data-go="${h}">${esc(l)}</button>`:`<span class="cur">${esc(l)}</span>`)).join('')}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)go(b.dataset.go)});
 function fromLabel(f){if(f.startsWith('thema-')){const t=THEMES.find(x=>x.k===f.slice(6));return t?t.t:'Thema'}return LABEL[f]}
@@ -566,6 +587,38 @@ addEventListener('hashchange',route);
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cur()!=='home'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))history.back()});
 
 function track(id){let r=LS.get('recent',[]).filter(x=>x!==id);r.unshift(id);LS.set('recent',r.slice(0,12));const c=LS.get('count',{});c[id]=(c[id]||0)+1;LS.set('count',c)}
+// ---------- alternatieven (eigen bewerking; alleen ingrediënten met SIGHI-score 0)
+const SWAP=[
+ [/tomaat|tomaten|passata|ketchup/,[163,173,227,165],'Maak een "nomato"-saus van rode biet, wortel en pompoen.'],
+ [/harde kaas|parmezaan|goudse kaas oud|belegen|schimmelkaas|blauwe kaas|camembert|brie|rauwmelkse kaas|kaasbereiding/,[25,38,22,31,13],'Jonge, verse kazen worden goed verdragen. Hoe ouder en hoe meer gerijpt, hoe meer histamine.'],
+ [/spinazie/,[166,204,172,169],''],
+ [/aubergine/,[184,193,165],''],
+ [/avocado/,[13,186,148],'Op brood: roomkaas met komkommer.'],
+ [/banaan|aardbei|framboos|kiwi|ananas|sinaasappel|mandarijn|grapefruit|papaja|citrus|^citroen(?!zuur)/,[268,272,303,258,313,260],''],
+ [/wijnazijn|balsamico|appelazijn|appelciderazijn/,[422],'Gedistilleerde witte azijn (natuurazijn) wordt wel goed verdragen.'],
+ [/sojasaus|ketjap|tamari|miso|vissaus/,[9001,9002],'Zout met verse kruiden, of een scheut zelfgetrokken bouillon voor meer smaak.'],
+ [/bouillon|gistextract|glutamaat|smaakversterker|smaakmaker|gehydrolyseerd/,[9001,9002],'Trek zelf bouillon van vers vlees en groente en vries die in porties in.'],
+ [/tonijn|ansjovis|makreel|haring|sardine|gerookte vis|garnaal|gamba|vis \(uit de koeling/,[70,72,46],'Diepvriesvis die op zee is ingevroren is de veiligste keuze. Ontdooi hem snel en eet hem direct.'],
+ [/salami|rauwe ham|worst|spek|bacon|gerookt vlees|prosciutto|serrano|chorizo/,[9006,46,65],'Vers aangesneden gekookte ham of zelf gebraden kip/kalkoen als beleg.'],
+ [/gehakt \(los/,[54],'Laat de slager het vers draaien en eet het dezelfde dag, of vries het meteen in.'],
+ [/walnootolie|pinda-olie|pindaolie/,[148],''],
+ [/walnoot|pinda|cashew/,[132,137,126],''],
+ [/chocola|cacao/,[276,374,380],'Witte chocolade scoort "matig". Voor een toetje: kokos met honing of ahornsiroop.'],
+ [/zwarte thee|groene thee/,[460,459],''],
+ [/wijn(?!azijn|steen)|bier|champagne|prosecco|cava|sterkedrank|brandewijn|cognac|wodka|\bgin\b/,[479,435],'Een glas bruiswater met vlierbloesemsiroop. Histaminearme wijn scoort "matig".'],
+ [/sojadrank|sojamelk|tofu|^soja/,[27,276],''],
+ [/yoghurt/,[15,13],''],
+ [/^ei,|^eiwit/,[1,9004],'Eidooier wordt beter verdragen dan eiwit. In bakrecepten kan 1 el maïzena met 3 el water één ei vervangen.'],
+ [/sperziebonen|snijbonen|doperwten|tuinbonen|peultje/,[169,184,173],''],
+ [/peulvrucht|linzen|kikkererwt|hummus|bonen|erwten/,[109,107,120],''],
+ [/paddenstoel|champignon|eekhoorntjesbrood|porcini/,[184,211,169],''],
+ [/(^|[ ,])peper|chili|cayenne|kerrie|curry/,[413,425,9002],'Mild kruiden kan prima: zoete paprikapoeder, kurkuma en verse kruiden.'],
+ [/zuurkool|ingemaakte kool|augurk/,[172,186],'Kies verse kool of komkommer in plaats van ingemaakt.'],
+ [/^gist/,[506],'Bak brood of pannenkoeken met bakpoeder of zuiveringszout in plaats van gist.'],
+];
+function swapOf(e){if(!e||!'123'.includes(e.c)||e.cat.startsWith('Additieven'))return null;const n=norm(e.nl||'');const m=SWAP.find(([r])=>r.test(n));if(!m)return null;
+ const alts=m[1].map(i=>BYID[i]).filter(a=>a&&a.c==='0'&&a.id!==e.id);return alts.length||m[2]?{alts,t:m[2]}:null}
+function swapHtml(e,small){const w=swapOf(e);if(!w)return'';return `<div class="swap"><h3>${small?'Probeer in plaats daarvan':'Probeer in plaats daarvan'}</h3>${w.alts.length?`<div class="chips">${w.alts.map(chip).join('')}</div>`:''}${w.t?`<p>${esc(w.t)}</p>`:''}</div>`}
 function openDetail(id){const e=BYID[id];if(!e)return;tab('zoek');track(id);
  $('home').hidden=true;$('results').hidden=true;$('theme').hidden=true;const d=$('detail');d.hidden=false;
  const s=SC[e.c]||SC['?'];const cs=codesOf(e);const m=myOf(e);
@@ -576,22 +629,24 @@ function openDetail(id){const e=BYID[id];if(!e)return;tab('zoek');track(id);
  const altU=[];const an=new Set();for(const a of alts){const k=a.nl.split(',')[0];if(!an.has(k)){an.add(k);altU.push(a)}}
  const dup=DATA.filter(x=>x.id!==e.id&&x.nl&&e.nl&&x.nl.split(',')[0]===e.nl.split(',')[0]&&x.c!==e.c);
  d.innerHTML=`<div class="dhead ${s[3]}">
-  <div><p class="verdict">${esc(s[0])}</p><p class="dname">${esc(title(e))}</p><div class="den">${esc(e.nl?e.en:'')}${e.nl?' · ':''}${esc(e.cat)}${e.sub?' › '+esc(e.sub):''}</div></div><div class="bigic ic">${iconOf(e)}</div></div>
+  <div><p class="verdict">${esc(s[0])}</p><p class="dname">${esc(title(e))}</p><div class="den">${esc(e.cat)}${e.sub?' › '+esc(e.sub):''}</div></div><div class="bigic ic">${iconOf(e)}</div></div>
   <div class="dbody">
   ${m?`<h2>Jouw ervaring</h2><p><span class="me ${m.s}" style="margin:0">${esc(MY[m.s])}</span> ${m.n?esc(m.n):''}</p>`:''}
   <p>${esc(SCLONG[e.c]||'')}</p>
+  ${swapHtml(e)}
   ${cs.length?`<h2>Waarom</h2><div class="why">${cs.map(([k,base,raw])=>{const c=CODES[k];if(!c)return `<div class="code"><span>?</span><span>Onzeker of er een ${esc(CODES[base]?CODES[base][0].toLowerCase():'')}-effect is.</span></div>`;return `<div class="code"><span>${esc(k)}</span><span><b>${esc(c[0])}</b>${raw.includes('?')&&k!=='?'?' (vermoedelijk)':''}. ${esc(c[1])}</span></div>`}).join('')}</div>`:''}
   ${e.rem?`<h2>Opmerking SIGHI</h2><div class="note">${esc(e.rem)}${e.remEn?`<details style="border:0;padding:0;margin:6px 0 0"><summary class="small muted">Originele tekst</summary><span class="small">${esc(e.remEn)}</span></details>`:''}</div>`:''}
   ${e.src?`<p class="small muted">Bron: ${esc(e.src)}</p>`:''}
   ${XNOTES.filter(x=>x.m.test(norm(e.nl))).map(x=>`<h2>Aanvulling uit andere bron</h2><div class="note" style="border-color:var(--band)">${esc(x.t)}<div class="small muted">Bron: ${esc(x.s)}. Dit verandert de SIGHI-score niet.</div></div>`).join('')}
   ${tips.length?`<h2>${e.cat.startsWith('Additieven')||e.cat.startsWith('Vitamines')?'Goed om te weten':'Bereiden & bewaren'}</h2><ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
   ${gtips.length?`<details${tips.length?'':' open'}><summary>Algemene tips voor ${esc(gname.toLowerCase())}</summary><ul class="tips">${gtips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`:''}
-  ${altU.length?`<h2>Wel goed in deze groep</h2><div class="chips">${altU.slice(0,10).map(chip).join('')}</div>`:''}
+  ${altU.length&&!swapOf(e)?`<h2>Wel goed in deze groep</h2><div class="chips">${altU.slice(0,10).map(chip).join('')}</div>`:''}
   ${dup.length?`<h2>Let op: andere varianten</h2><div class="list">${dup.slice(0,5).map(rowHtml).join('')}</div>`:''}
   <h2>Mijn ervaring</h2>
   <div class="mybtns" id="myb">${Object.entries(MY).map(([k,v])=>`<button class="${k}" data-my="${k}" aria-pressed="${m&&m.s===k}">${v}</button>`).join('')}</div>
   <textarea id="myn" placeholder="Notitie, bijv. kleine hoeveelheid gekookt gaat goed">${esc(m?.n||'')}</textarea>
   <p class="small muted">Wordt alleen in deze browser bewaard.</p>
+  ${e.nl&&e.en?`<p class="small muted">Originele SIGHI-naam: ${esc(e.en)}</p>`:''}
   </div>`;
 
  $('myb').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const all=LS.get('my',{});const cur=all[id];
@@ -655,7 +710,7 @@ function splitLabel(t){
  for(const ch of t){if(ch==='('||ch==='['){depth++;cur+=',';continue}if(ch===')'||ch===']'){depth=Math.max(0,depth-1);cur+=',';continue}
   if(ch===','||ch===';'||ch==='\n'||(ch==='.'&&depth===0))cur+=',';else cur+=ch}
  for(let p of cur.split(',')){p=p.trim();if(!p)continue;p=p.replace(FUNC,'').replace(/\b(en|and|of)\s*$/,'').trim();
-  for(const q of p.split(/\s+en\s+/))if(q.trim().length>1)out.push(q.trim())}
+  for(const q of p.split(/\s+(?:en|met|and|with|plus)\s+|\s*\+\s*|\s*&\s*/))if(q.trim().length>1)out.push(q.trim())}
  return [...new Set(out)]}
 function checkLabel(){
  const items=splitLabel($('lbl').value);if(!items.length){$('lblOut').innerHTML='<p class="muted">Plak eerst een ingrediëntenlijst.</p>';return}
@@ -670,10 +725,40 @@ function checkLabel(){
  $('lblOut').innerHTML=`<div class="sum"><span class="pill ${SC[worst][1]}">${esc(verdict)}</span><span>${items.length} ingrediënten${miss?`, ${miss} niet gevonden`:''}</span>
  <div class="sbar">${['0','1','?','2','3'].map(k=>cnt[k]?`<i style="width:${cnt[k]/items.length*100}%;background:var(--s${k==='?'?'q':k})"></i>`:'').join('')}</div></div>
  ${ferm?'<p class="note small">Er staat iets gefermenteerds, gerookts of een smaakversterker in de lijst. Kijk daar extra goed naar.</p>':''}
- ${res.map(r=>`<div class="lrow"><span>${r.e?`<button data-id="${r.e.id}">${esc(r.t)}</button>`:esc(r.t)}</span>${r.e?pill(r.e.c):'<span class="pill">Niet gevonden</span>'}${r.e?`<span class="m">${esc(title(r.e))}${r.e.rem?' · '+esc(r.e.rem):''}</span>`:'<span class="m">Staat niet in de SIGHI-lijst. Bij twijfel: test voorzichtig of vraag het je diëtist.</span>'}</div>`).join('')}
+ ${res.map(r=>`<div class="lrow"><span>${r.e?`<button data-id="${r.e.id}">${esc(r.t)}</button>`:esc(r.t)}</span>${r.e?pill(r.e.c):'<span class="pill">Niet gevonden</span>'}${r.e?`<span class="m">${esc(title(r.e))}${r.e.rem?' · '+esc(r.e.rem):''}</span>${swapHtml(r.e,true)}`:'<span class="m">Staat niet in de SIGHI-lijst. Bij twijfel: test voorzichtig of vraag het je diëtist.</span>'}</div>`).join('')}
  <p class="small muted">Automatische herkenning kan zich vergissen: tik op een ingrediënt om te zien wat er gevonden is. "Kan sporen bevatten" telt niet mee, behalve bij een allergie.</p>`}
 $('lblGo').addEventListener('click',checkLabel);
-$('lblEx').addEventListener('click',()=>{$('lbl').value='Ingrediënten: tarwebloem, water, zonnebloemolie, suiker, gist, zout, tomatenpuree (12%), emulgator (sojalecithine, E471), conserveermiddel (kaliumsorbaat), aroma, gistextract.';checkLabel()});
+$('lblEx').addEventListener('click',()=>{$('lbl').value='pasta, tomatensaus, parmezaan, basilicum, olijfolie, knoflook';checkLabel()});
+$('lblEx2').addEventListener('click',()=>{$('lbl').value='Ingrediënten: tarwebloem, water, zonnebloemolie, suiker, gist, zout, tomatenpuree (12%), emulgator (sojalecithine, E471), conserveermiddel (kaliumsorbaat), aroma, gistextract.';checkLabel()});
+
+// ---------- foto van etiket (tekstherkenning in de browser met Tesseract.js; de foto verlaat het toestel niet)
+const OCR_ON=true;
+{let ocrW=null;const OP=window.OCR_PATHS||{};const msg=t=>{$('ocrMsg').textContent=t};
+ const loadScript=src=>new Promise((ok,no)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el)});
+ async function prepImg(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const k=Math.min(1,2200/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+  const d=x.getImageData(0,0,w,h),a=d.data;let lo=255,hi=0;const g=new Uint8ClampedArray(w*h);
+  for(let i=0,j=0;i<a.length;i+=4,j++){const v=(a[i]*.299+a[i+1]*.587+a[i+2]*.114)|0;g[j]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  const sc=255/Math.max(1,hi-lo);for(let i=0,j=0;i<a.length;i+=4,j++){const v=(g[j]-lo)*sc;a[i]=a[i+1]=a[i+2]=v}
+  x.putImageData(d,0,0);return c}finally{URL.revokeObjectURL(url)}}
+ function cleanOcr(t){t=t.replace(/-\s*\n\s*/g,'').replace(/\s*\n\s*/g,' ').replace(/[|_~^`"“”»«]/g,' ').replace(/\s{2,}/g,' ');
+  const m=t.match(/ingr[eéè]di[eëé]?nt(?:en)?\s*[:;.,]?\s*/i)||t.match(/ingredients?\s*[:;.,]?\s*/i)||t.match(/zutaten\s*[:;.,]?\s*/i);
+  if(m)t=t.slice(m.index+m[0].length);
+  const end=t.search(/\b(allergie|allergen|kan sporen|bevat mogelijk|voedingswaarde|gemiddelde voedingswaarde|nutrition|bewaren|bewaaradvies|houdbaar|ten minste|tenminste|THT|netto|inhoud|e-?mail|www\.)/i);
+  if(end>15)t=t.slice(0,end);return t.trim().replace(/[.,;:\s]+$/,'')}
+ async function readPhoto(f){const btn=$('ocrBtn');btn.disabled=true;$('ocrTip').hidden=true;
+  try{if(!window.Tesseract){msg('Tekstherkenning laden. De eerste keer duurt dit even (ca. 6 MB)…');await loadScript(OP.lib||'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js')}
+   if(!ocrW){const o={logger:m=>{if(m.status==='recognizing text')msg('Tekst lezen… '+Math.round(m.progress*100)+'%');else if(/load|initializ/i.test(m.status||''))msg('Tekstherkenning laden…')}};
+    if(OP.worker)o.workerPath=OP.worker;if(OP.core)o.corePath=OP.core;if(OP.lang)o.langPath=OP.lang;ocrW=await Tesseract.createWorker('nld',1,o)}
+   msg('Foto voorbereiden…');const c=await prepImg(f);msg('Tekst lezen…');const {data}=await ocrW.recognize(c);const t=cleanOcr(data.text||'');
+   if(t.replace(/[^a-zà-ÿ]/gi,'').length<4){msg('Er is geen leesbare tekst gevonden. Probeer een scherpe foto, recht van voren, met goed licht en alleen de ingrediëntenlijst in beeld.');$('ocrTip').hidden=false;return}
+   $('lbl').value=t;checkLabel();msg('Gelezen. Kijk de tekst na: klopt er iets niet, pas het aan en tik opnieuw op Check.');$('ocrTip').hidden=false}
+  catch(e){console.warn(e);msg(navigator.onLine?'Het lezen van de foto lukte niet. Probeer het nog eens, of typ of plak de tekst.':'Je bent offline. De eerste keer heeft de fotoherkenning internet nodig.');$('ocrTip').hidden=false}
+  finally{btn.disabled=false}}
+ if(OCR_ON){$('ocrBtn').hidden=false;$('ocrBtn').addEventListener('click',()=>$('ocrFile').click());
+  $('ocrFile').addEventListener('change',ev=>{const f=ev.target.files[0];ev.target.value='';if(f)readPhoto(f)})}
+ window.__ocrClean=cleanOcr}
 
 // ---------- bladeren
 let bFilter='all';
@@ -703,7 +788,7 @@ const INFOS=[
   v:`<div class="cmp"><div><span>Voor het koken</span><i style="width:70%;background:${O}"></i></div><div><span>Na het koken</span><i style="width:70%;background:${O}"></i></div><div><span>Ingevroren vers</span><i style="width:14%;background:${G}"></i></div></div>`},
  {ic:'❄️',c:'#5fb3c9',t:'Restjes: afkoelen en invriezen',p:'Niet warmhouden en niet dagen in de koelkast laten staan.',
   v:`<div class="flow"><div><span class="ic">🍲</span><b>Koken</b></div><s>›</s><div><span class="ic">⏲️</span><b>Max. 1 uur</b>afkoelen</div><s>›</s><div><span class="ic">🧊</span><b>Invriezen</b></div><s>›</s><div><span class="ic">⚡</span><b>Snel</b>ontdooien</div><s>›</s><div><span class="ic">🍽️</span><b>Meteen</b>eten</div></div>`},
- {ic:'🏷️',c:'#7b5cd6',t:'Lees altijd het etiket',p:'De score geldt voor het pure ingrediënt. Eén probleemingrediënt maakt het hele product riskant. Gebruik "Etiket checken".',
+ {ic:'🏷️',c:'#7b5cd6',t:'Lees altijd het etiket',p:'De score geldt voor het pure ingrediënt. Eén probleemingrediënt maakt het hele product riskant. Gebruik "Check maaltijd of etiket".',
   v:`<div class="lbl">Ingrediënten: <mark style="background:color-mix(in srgb,${Y} 30%,transparent)">tarwebloem</mark>, <mark style="background:color-mix(in srgb,${G} 30%,transparent)">water</mark>, <mark style="background:color-mix(in srgb,${X} 30%,transparent)">tomatenpuree</mark>, <mark style="background:color-mix(in srgb,${G} 30%,transparent)">zout</mark>, <mark style="background:color-mix(in srgb,${X} 30%,transparent)">gistextract</mark>, <mark style="background:color-mix(in srgb,${O} 30%,transparent)">kaliumsorbaat</mark></div>`},
  {ic:'🧫',c:'#b5523b',t:'Gefermenteerd of gerijpt? Laten staan',p:'Alles wat met bacteriën, gist of schimmel is gemaakt of lang gerijpt.',
   v:`<div class="xrow ic">${['🧀','🍷','🍺','🥓','🫙','🥢'].map(i=>`<span class="x">${i}</span>`).join('')}</div><p class="small" style="margin-top:8px;text-align:center">oude kaas · wijn · bier · gerookt/gedroogd vlees · zuurkool & azijn · sojasaus</p>`},
@@ -717,7 +802,7 @@ const INFOS=[
   v:`<div class="xrow ic">${['🌶️','🥃','🍛','🍷'].map(i=>`<span class="x">${i}</span>`).join('')}</div>`},
 ];
 const infoHtml=l=>l.map(i=>`<div class="info" style="--c:${i.c}"><h3><span class="ic">${i.ic}</span>${esc(i.t)}</h3><div class="vis">${i.v}</div><p>${esc(i.p)}</p></div>`).join('');
-$('rules').innerHTML=infoHtml(INFOS);$('homeRules').innerHTML=infoHtml(INFOS.slice(0,4));
+$('rules').innerHTML=infoHtml(INFOS);$('toCheck').addEventListener('click',()=>go('etiket'));$('toInfo').addEventListener('click',()=>go('uitleg'));
 
 // ---------- vraag het (Claude)
 const SUGG=['Wat kan ik gebruiken in plaats van tomatensaus?','Hoe bewaar ik restjes kip veilig?','Geef een histaminearm ontbijt zonder ei','Kan ik zelf bouillon trekken?','Welke kaas kan ik op een tosti doen?','Histaminearm toetje met fruit'];
@@ -755,8 +840,9 @@ function renderCollage(){$('collage').innerHTML=COLL.map(([i,r])=>{const e=BYID[
 // ---------- laden
 const QUICK=[229,46,109,107,2,264,209,191,469,336,70,160,31,23,103,258,899,14];
 Promise.resolve(JSON.parse(document.getElementById('sighi-data').textContent)).then(d=>{DATA=[...d,...EXTRA];buildIndex();
- renderThemes();renderCollage();route()}).catch(()=>{$('home').innerHTML='<p>De lijst kon niet worden geladen. Herlaad de pagina.</p>'});
+ renderThemes();route()}).catch(()=>{$('home').innerHTML='<p>De lijst kon niet worden geladen. Herlaad de pagina.</p>'});
 }
 </script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
