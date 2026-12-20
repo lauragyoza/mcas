@@ -248,7 +248,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
  <section id="t-zoek">
   <div id="crumbs" class="crumbs" hidden></div>
   <div id="home">
-   <button class="cta" id="toCheck"><span class="ic">🍽️</span><span><b>Check een maaltijd of etiket</b><small>Typ alle ingrediënten tegelijk</small></span><span class="arr">›</span></button>
+   <button class="cta" id="toCheck"><span class="ic">🍽️</span><span><b>Check meerdere ingrediënten</b><small>Van een maaltijd, recept of etiket</small></span><span class="arr">›</span></button>
    <div class="hero">    <div class="hl"><span><span class="dot d0"></span>goed</span><span><span class="dot d1"></span>matig</span><span><span class="dot d2"></span>vermijden</span><span><span class="dot d3"></span>sterk vermijden</span></div></div>
    <div id="recentBox"><h2>Recent opgezocht</h2><div class="chips" id="recent"></div></div>
    <div id="topBox"><h2>Vaakst opgezocht</h2><div class="chips" id="top"></div></div>
@@ -261,7 +261,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
  </section>
 
  <section id="t-etiket" hidden>
-  <h2>Maaltijd of etiket checken</h2>
+  <h2>Ingrediënten checken</h2>
   <p class="muted">Zie in één keer welke ingrediënten niet passen, en wat je in plaats daarvan kunt gebruiken.</p>
   <div class="composer">
    <label for="lbl" class="vh">Ingrediënten</label>
@@ -435,7 +435,7 @@ const THEMES=[
   ideas:['Kip-traybake met aardappel, wortel, pastinaak en rozemarijn','Kabeljauw uit de vriezer, in de oven, met broccoli en aardappelpuree','Pasta met "nomato"-saus van rode biet, wortel en pompoen','Risotto met zelfgetrokken bouillon, courgette en mascarpone','Zoete aardappel uit de oven met kalkoenreepjes en paksoi']},
  {k:'snack',s:0,ic:'🍏',t:'Snacks & tussendoor',intro:'Fruit, de juiste noten en rauwkost zijn je beste vrienden. Chocolade en de meeste noten niet.',
   good:[258,268,272,303,307,286,110,132,137,126,95,346,173,186,165,276,281],mid:[125,131,127,900,897],bad:[135,139,899,264,336,896],
-  tips:['Veilige noten: macadamia, pistache en paranoot. Pinda, walnoot en cashew liever niet.','Chips naturel (aardappel, olie, zout) zijn qua ingrediënten oké. Smaakjes bevatten vaak gistextract, glutamaat of tomaat: gebruik "Check maaltijd of etiket".'],
+  tips:['Veilige noten: macadamia, pistache en paranoot. Pinda, walnoot en cashew liever niet.','Chips naturel (aardappel, olie, zout) zijn qua ingrediënten oké. Smaakjes bevatten vaak gistextract, glutamaat of tomaat: gebruik "Check".'],
   ideas:['Appelpartjes met een paar macadamianoten','Rauwkost met een dip van roomkaas en verse kruiden','Rijstwafel met kwark en honing','Gepofte kastanjes uit de oven']},
  {k:'zoet',s:0,ic:'🍰',t:'Toetjes & zoet',intro:'Room, mascarpone, kwark en goed fruit maken bijna elk toetje mogelijk. Cacao, chocolade en rood fruit zoals aardbei en framboos niet.',
   good:[14,25,34,38,258,260,268,272,313,303,374,380,364,276,342,1,385],mid:[900,897,427,44],bad:[899,275,336,327,317,264,301,139],
@@ -754,7 +754,7 @@ $('lblGo').addEventListener('click',()=>{checkLabel();showResult()});
 const syncGo=()=>{$('lblGo').disabled=!$('lbl').value.trim()};
 $('lbl').addEventListener('input',()=>{syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'))});
 function showResult(){const el=$('lblOut').firstElementChild;if(el&&innerWidth<=700)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
-function pickEx(btn,txt){$('lbl').value=txt;syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed',b===btn));checkLabel()}
+function pickEx(btn,txt){if(btn.getAttribute('aria-pressed')==='true'){$('lbl').value='';syncGo();btn.setAttribute('aria-pressed','false');$('lblOut').innerHTML='';return}$('lbl').value=txt;syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed',b===btn));checkLabel()}
 $('lblEx').addEventListener('click',ev=>pickEx(ev.currentTarget,'pasta, tomatensaus, parmezaan, basilicum, olijfolie, knoflook'));
 $('lblEx2').addEventListener('click',ev=>pickEx(ev.currentTarget,'Ingrediënten: tarwebloem, water, zonnebloemolie, suiker, gist, zout, tomatenpuree (12%), emulgator (sojalecithine, E471), conserveermiddel (kaliumsorbaat), aroma, gistextract.'));
 
@@ -815,7 +815,7 @@ const INFOS=[
   v:`<div class="cmp"><div><span>Voor het koken</span><i style="width:70%;background:${O}"></i></div><div><span>Na het koken</span><i style="width:70%;background:${O}"></i></div><div><span>Ingevroren vers</span><i style="width:14%;background:${G}"></i></div></div>`},
  {ic:'❄️',c:'#5fb3c9',t:'Restjes: afkoelen en invriezen',p:'Niet warmhouden en niet dagen in de koelkast laten staan.',
   v:`<div class="flow"><div><span class="ic">🍲</span><b>Koken</b></div><s>›</s><div><span class="ic">⏲️</span><b>Max. 1 uur</b>afkoelen</div><s>›</s><div><span class="ic">🧊</span><b>Invriezen</b></div><s>›</s><div><span class="ic">⚡</span><b>Snel</b>ontdooien</div><s>›</s><div><span class="ic">🍽️</span><b>Meteen</b>eten</div></div>`},
- {ic:'🏷️',c:'#7b5cd6',t:'Lees altijd het etiket',p:'De score geldt voor het pure ingrediënt. Eén probleemingrediënt maakt het hele product riskant. Gebruik "Check maaltijd of etiket".',
+ {ic:'🏷️',c:'#7b5cd6',t:'Lees altijd het etiket',p:'De score geldt voor het pure ingrediënt. Eén probleemingrediënt maakt het hele product riskant. Gebruik "Check".',
   v:`<div class="lbl">Ingrediënten: <mark style="background:color-mix(in srgb,${Y} 30%,transparent)">tarwebloem</mark>, <mark style="background:color-mix(in srgb,${G} 30%,transparent)">water</mark>, <mark style="background:color-mix(in srgb,${X} 30%,transparent)">tomatenpuree</mark>, <mark style="background:color-mix(in srgb,${G} 30%,transparent)">zout</mark>, <mark style="background:color-mix(in srgb,${X} 30%,transparent)">gistextract</mark>, <mark style="background:color-mix(in srgb,${O} 30%,transparent)">kaliumsorbaat</mark></div>`},
  {ic:'🧫',c:'#b5523b',t:'Gefermenteerd of gerijpt? Laten staan',p:'Alles wat met bacteriën, gist of schimmel is gemaakt of lang gerijpt.',
   v:`<div class="xrow ic">${['🧀','🍷','🍺','🥓','🫙','🥢'].map(i=>`<span class="x">${i}</span>`).join('')}</div><p class="small" style="margin-top:8px;text-align:center">oude kaas · wijn · bier · gerookt/gedroogd vlees · zuurkool & azijn · sojasaus</p>`},
