@@ -108,6 +108,27 @@ h2:first-child{margin-top:4px}
 .mybtns button[aria-pressed=true].nee{border-color:var(--s3);background:color-mix(in srgb,var(--s3) 15%,var(--bg))}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;min-height:90px;resize:vertical}
 textarea::placeholder{font-style:italic;color:var(--mute);opacity:.85}
+textarea.exmode{font-style:italic;color:var(--mute)}
+#lbl[hidden]{display:none}
+.tokbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 12px 8px;min-height:64px;cursor:text}
+.toks{display:contents}
+.tok{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 4px 4px 5px;font-size:15px;max-width:100%}
+.tok .ci{width:26px;height:26px;font-size:15px}
+.tok .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tok button{border:0;background:transparent;color:var(--mute);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none}
+.tok button:hover{background:var(--soft);color:var(--ink)}
+.tok.nf{border-style:dashed}
+.tokbox.exmode .tok{font-style:italic;color:var(--mute);opacity:.85}
+#tokIn{flex:1 1 160px;min-width:140px;border:0;background:transparent;font:inherit;font-size:16px;padding:8px 4px;color:var(--ink)}
+#tokIn:focus{outline:none}#tokIn::placeholder{font-style:italic;color:var(--mute)}
+.sugs[hidden]{display:none}
+.sugs{border-top:1px solid var(--line);padding:6px;display:grid;gap:2px}
+.sug{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:8px 8px;border-radius:12px;cursor:pointer;font:inherit;min-height:46px}
+.sug:hover,.sug[aria-selected=true]{background:var(--soft)}
+.sug .tn{flex:1;min-width:0}.sug .tn small{display:block;color:var(--mute);font-size:12.5px}
+.sug .pill{font-size:12px;padding:3px 9px}
+.sug.raw .tn{font-style:italic;color:var(--mute)}
+.tokhint{margin:0;padding:0 16px 12px;font-size:13px;color:var(--mute)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .composer{border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transition:border-color .15s}
 .composer:focus-within{border-color:var(--mute)}
@@ -264,14 +285,19 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
   <h2>Ingrediënten checken</h2>
   <p class="muted">Zie in één keer welke ingrediënten niet passen, en wat je in plaats daarvan kunt gebruiken.</p>
   <div class="composer">
-   <label for="lbl" class="vh">Ingrediënten</label>
-   <textarea id="lbl" enterkeyhint="done" placeholder="Typ of plak hier de ingrediënten die je wilt controleren.&#10;&#10;Bijvoorbeeld: pasta, tomatensaus, parmezaan"></textarea>
+   <textarea id="lbl" hidden aria-hidden="true" tabindex="-1"></textarea>
+   <div class="tokbox" id="tokbox"><div class="toks" id="toks"></div>
+    <label for="tokIn" class="vh">Voeg een ingrediënt toe</label>
+    <input id="tokIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" role="combobox" aria-autocomplete="list" aria-controls="sugBox" aria-expanded="false" placeholder="Typ een ingrediënt, bijv. tomaat">
+   </div>
+   <div class="sugs" id="sugBox" role="listbox" hidden></div>
+   <p class="tokhint" id="tokHint">Kies een suggestie om hem toe te voegen. Zo bouw je je lijst op, en tik je daarna op Check. Een hele ingrediëntenlijst plakken kan ook.</p>
    <div class="cbar"><button type="button" class="cbtn" id="ocrBtn" hidden><span class="ic">📷</span><span><b>Foto van etiket</b><small>in plaats van typen</small></span></button><button type="button" class="go" id="lblGo" disabled>Check <span aria-hidden="true">›</span></button></div>
   </div>
   <div class="exs"><span class="small muted">Voorbeeld:</span><button type="button" class="chip ex" id="lblEx" aria-pressed="false">🍝 Maaltijd</button><button type="button" class="chip ex" id="lblEx2" aria-pressed="false">🏷️ Etiket</button></div>
   <input type="file" id="ocrFile" accept="image/*" hidden>
   <p class="small muted" id="ocrMsg" role="status" aria-live="polite"></p>
-  <p class="small muted" id="ocrTip" hidden>Tip voor iPhone: lukt de foto niet goed? Open de foto, houd je vinger op de tekst, kies "Kopieer" en plak hem hierboven.</p>
+  <p class="small muted" id="ocrTip" hidden>Tip voor iPhone: lukt de foto niet goed? Open de foto, houd je vinger op de tekst, kies "Kopieer" en plak hem in het vak.</p>
   <div id="lblOut"></div>
  </section>
 
@@ -736,8 +762,9 @@ function splitLabel(t){
   for(const q of p.split(/\s+(?:en|met|and|with|plus)\s+|\s*\+\s*|\s*&\s*/))if(q.trim().length>1)out.push(q.trim())}
  return [...new Set(out)]}
 function checkLabel(){
- const items=splitLabel($('lbl').value);if(!items.length){$('lblOut').innerHTML='<p class="muted">Plak eerst een ingrediëntenlijst.</p>';return}
- const res=items.map(t=>({t,e:findLabel(t)}));
+ if(tokIn.value.trim()){addTok(tokIn.value);tokIn.value='';hideSug()}
+ const toks=TOK.length?TOK:splitLabel($('lbl').value).map(t=>({t}));const items=toks.map(x=>x.t);if(!items.length){$('lblOut').innerHTML='<p class="muted">Voeg eerst een ingrediënt toe.</p>';return}
+ const res=toks.map(x=>({t:x.t,e:x.id?BYID[x.id]:findLabel(x.t)}));
  const order={'3':4,'2':3,'1':2,'?':1,'0':0,'-':1};
  const worst=res.filter(r=>r.e).reduce((w,r)=>order[r.e.c]>order[w]?r.e.c:w,'0');
  const cnt={'0':0,'1':0,'2':0,'3':0,'?':0};res.forEach(r=>{const k=r.e?(r.e.c==='-'?'?':r.e.c):'?';cnt[k]++});
@@ -751,10 +778,47 @@ function checkLabel(){
  ${res.map(r=>`<div class="lrow">${r.e?`<span class="tile ic" style="--g:${gcolOf(r.e)};--sc:${SCV[r.e.c]}">${iconOf(r.e)}</span>`:'<span class="tile ic">❔</span>'}<span>${r.e?`<button data-id="${r.e.id}">${esc(r.t)}</button>`:esc(r.t)}</span>${r.e?pill(r.e.c):'<span class="pill">Niet gevonden</span>'}${r.e?`<span class="m">${esc(title(r.e))}${r.e.rem?' · '+esc(r.e.rem):''}</span>${swapHtml(r.e,true)}`:'<span class="m">Staat niet in de SIGHI-lijst. Bij twijfel: test voorzichtig of vraag het je diëtist.</span>'}</div>`).join('')}
  <p class="small muted">Automatische herkenning kan zich vergissen: tik op een ingrediënt om te zien wat er gevonden is. "Kan sporen bevatten" telt niet mee, behalve bij een allergie.</p>`}
 $('lblGo').addEventListener('click',()=>{checkLabel();showResult()});
-const syncGo=()=>{$('lblGo').disabled=!$('lbl').value.trim()};
-$('lbl').addEventListener('input',()=>{syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'))});
+
 function showResult(){const el=$('lblOut').firstElementChild;if(el&&innerWidth<=700)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
-function pickEx(btn,txt){if(btn.getAttribute('aria-pressed')==='true'){$('lbl').value='';syncGo();btn.setAttribute('aria-pressed','false');$('lblOut').innerHTML='';return}$('lbl').value=txt;syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed',b===btn));checkLabel()}
+// ---------- ingrediënten één voor één toevoegen (met suggesties)
+let TOK=[],exMode=false,sugIdx=-1,SUG=[];
+const tokIn=$('tokIn');
+function syncLbl(){$('lbl').value=TOK.map(t=>t.t).join(', ')}
+function syncGo(){$('lblGo').disabled=!TOK.length&&!tokIn.value.trim()}
+function mkTok(t,id){t=String(t).trim();if(!t)return null;const e=id?BYID[id]:findLabel(t);return {t,id:e?e.id:null}}
+function renderToks(){$('toks').innerHTML=TOK.map((k,i)=>{const e=k.id?BYID[k.id]:null;return `<span class="tok${e?'':' nf'}">${e?`<span class="ci ic" style="--g:${gcolOf(e)};--sc:${SCV[e.c]}">${iconOf(e)}</span>`:'<span class="ci ic">❔</span>'}<span class="tn">${esc(k.t)}</span><button type="button" data-rm="${i}" aria-label="${esc(k.t)} verwijderen">×</button></span>`}).join('');
+ $('tokbox').classList.toggle('exmode',exMode);$('tokHint').hidden=TOK.length>0;tokIn.placeholder=TOK.length?'Nog een ingrediënt…':'Typ een ingrediënt, bijv. tomaat';syncLbl();syncGo()}
+function addTok(t,id){const k=mkTok(t,id);if(!k)return;if(TOK.some(x=>(k.id&&x.id===k.id)||norm(x.t)===norm(k.t)))return;TOK.push(k);renderToks()}
+function setTokens(list,ex){TOK=[];exMode=!!ex;list.forEach(t=>{const k=mkTok(t);if(k&&!TOK.some(x=>norm(x.t)===norm(k.t)))TOK.push(k)});renderToks()}
+function clearEx(){if(!exMode)return;exMode=false;TOK=[];renderToks();$('lblOut').innerHTML='';document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'))}
+function hideSug(){$('sugBox').hidden=true;$('sugBox').innerHTML='';SUG=[];sugIdx=-1;tokIn.setAttribute('aria-expanded','false')}
+function renderSug(){const q=tokIn.value.trim();if(!q||q.includes(',')){hideSug();return}
+ const seen=new Set();SUG=search(q,30).filter(e=>{const k=labelFor(e,q);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
+ const box=$('sugBox');box.hidden=false;tokIn.setAttribute('aria-expanded','true');sugIdx=SUG.length?0:-1;
+ box.innerHTML=SUG.map((e,i)=>`<button type="button" class="sug" role="option" data-i="${i}" aria-selected="${i===sugIdx}"><span class="tile ic" style="--g:${gcolOf(e)};--sc:${SCV[e.c]};width:34px;height:34px;font-size:19px;border-radius:10px">${iconOf(e)}</span><span class="tn">${esc(labelFor(e,q))}${labelFor(e,q)!==title(e)?`<small>${esc(title(e))}</small>`:''}</span>${pill(e.c)}</button>`).join('')+
+  `<button type="button" class="sug raw" data-raw="1" aria-selected="${!SUG.length}"><span class="tile ic" style="width:34px;height:34px;font-size:18px;border-radius:10px">＋</span><span class="tn">"${esc(q)}" toevoegen zoals getypt</span></button>`}
+function partsOf(e){const t=title(e),out=[];let d=0,st=0;for(let i=0;i<=t.length;i++){const c=t[i];if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);else if((c===','||i===t.length)&&d===0){out.push(t.slice(st,i).trim());st=i+1}}return out.filter(Boolean)}
+function labelFor(e,q){const nq=norm(q);const p=partsOf(e).find(x=>norm(x).includes(nq));return p||shortName(e)}
+function pickSug(i){if(i>=0&&SUG[i])addTok(labelFor(SUG[i],tokIn.value),SUG[i].id);else addTok(tokIn.value);tokIn.value='';hideSug();syncGo();tokIn.focus()}
+tokIn.addEventListener('focus',clearEx);
+tokIn.addEventListener('input',()=>{clearEx();const v=tokIn.value;if(/[,;\n]/.test(v)&&splitLabel(v).length>1){splitLabel(v).forEach(t=>addTok(t));tokIn.value='';hideSug()}else if(/[,;]\s*$/.test(v)){addTok(v.replace(/[,;]\s*$/,''));tokIn.value='';hideSug()}else renderSug();syncGo()});
+tokIn.addEventListener('paste',ev=>{const t=(ev.clipboardData||window.clipboardData)?.getData('text')||'';if(splitLabel(t).length>1){ev.preventDefault();clearEx();splitLabel(t).forEach(x=>addTok(x));hideSug()}});
+tokIn.addEventListener('keydown',ev=>{const n=SUG.length;
+ if(ev.key==='ArrowDown'&&!$('sugBox').hidden){ev.preventDefault();sugIdx=Math.min(n,sugIdx+1)}
+ else if(ev.key==='ArrowUp'&&!$('sugBox').hidden){ev.preventDefault();sugIdx=Math.max(0,sugIdx-1)}
+ else if(ev.key==='Enter'){ev.preventDefault();if(tokIn.value.trim())pickSug(sugIdx<n?sugIdx:-1);else if(TOK.length){checkLabel();showResult();tokIn.blur()}return}
+ else if(ev.key==='Escape'){hideSug();return}
+ else if(ev.key==='Backspace'&&!tokIn.value&&TOK.length){TOK.pop();renderToks();return}
+ else return;
+ $('sugBox').querySelectorAll('.sug').forEach((b,i)=>b.setAttribute('aria-selected',i===sugIdx))});
+$('sugBox').addEventListener('mousedown',ev=>ev.preventDefault());
+$('sugBox').addEventListener('click',ev=>{const b=ev.target.closest('.sug');if(!b)return;pickSug(b.dataset.raw?-1:+b.dataset.i)});
+$('toks').addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(!b)return;ev.stopPropagation();if(exMode){clearEx();return}TOK.splice(+b.dataset.rm,1);renderToks()});
+$('tokbox').addEventListener('click',ev=>{if(!ev.target.closest('.tok'))tokIn.focus()});
+tokIn.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==tokIn)hideSug()},150));
+function pickEx(btn,txt){const on=btn.getAttribute('aria-pressed')==='true';exMode=false;document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'));
+ if(on){TOK=[];renderToks();$('lblOut').innerHTML='';return}
+ setTokens(splitLabel(txt),true);btn.setAttribute('aria-pressed','true');checkLabel()}
 $('lblEx').addEventListener('click',ev=>pickEx(ev.currentTarget,'pasta, tomatensaus, parmezaan, basilicum, olijfolie, knoflook'));
 $('lblEx2').addEventListener('click',ev=>pickEx(ev.currentTarget,'Ingrediënten: tarwebloem, water, zonnebloemolie, suiker, gist, zout, tomatenpuree (12%), emulgator (sojalecithine, E471), conserveermiddel (kaliumsorbaat), aroma, gistextract.'));
 
@@ -780,7 +844,7 @@ const OCR_ON=true;
     if(OP.worker)o.workerPath=OP.worker;if(OP.core)o.corePath=OP.core;if(OP.lang)o.langPath=OP.lang;ocrW=await Tesseract.createWorker('nld',1,o)}
    msg('Foto voorbereiden…');const c=await prepImg(f);msg('Tekst lezen…');const {data}=await ocrW.recognize(c);const t=cleanOcr(data.text||'');
    if(t.replace(/[^a-zà-ÿ]/gi,'').length<4){msg('Er is geen leesbare tekst gevonden. Probeer een scherpe foto, recht van voren, met goed licht en alleen de ingrediëntenlijst in beeld.');$('ocrTip').hidden=false;return}
-   $('lbl').value=t;syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'));checkLabel();showResult();msg('Gelezen. Kijk de tekst na: klopt er iets niet, pas het aan en tik opnieuw op Check.');$('ocrTip').hidden=false}
+   clearEx();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'));setTokens(splitLabel(t));checkLabel();showResult();msg('Gelezen. Kijk de lijst na: verwijder wat niet klopt met × en voeg toe wat mist.');$('ocrTip').hidden=false}
   catch(e){console.warn(e);msg(navigator.onLine?'Het lezen van de foto lukte niet. Probeer het nog eens, of typ of plak de tekst.':'Je bent offline. De eerste keer heeft de fotoherkenning internet nodig.');$('ocrTip').hidden=false}
   finally{btn.disabled=false}}
  if(OCR_ON){$('ocrBtn').hidden=false;$('ocrBtn').addEventListener('click',()=>$('ocrFile').click());
