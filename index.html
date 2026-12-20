@@ -107,6 +107,23 @@ h2:first-child{margin-top:4px}
 .mybtns button[aria-pressed=true].twijfel{border-color:var(--s1);background:color-mix(in srgb,var(--s1) 15%,var(--bg))}
 .mybtns button[aria-pressed=true].nee{border-color:var(--s3);background:color-mix(in srgb,var(--s3) 15%,var(--bg))}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;min-height:90px;resize:vertical}
+textarea::placeholder{font-style:italic;color:var(--mute);opacity:.85}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.composer{border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transition:border-color .15s}
+.composer:focus-within{border-color:var(--mute)}
+.composer textarea{border:0;border-radius:0;background:transparent;min-height:140px;padding:14px 16px;resize:none;display:block}
+.composer textarea:focus{outline:none}
+.cbar{display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 55%,var(--card))}
+.cbtn{display:flex;align-items:center;gap:10px;border:1.5px dashed color-mix(in srgb,var(--mute) 65%,transparent);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 12px;min-height:48px;cursor:pointer;text-align:left;font:inherit}
+.cbtn .ic{font-size:22px}.cbtn b{display:block;font-size:15px}.cbtn small{display:block;font-size:12.5px;color:var(--mute)}
+.cbtn:hover{border-color:var(--mute)}.cbtn[hidden]{display:none}
+.go{margin-left:auto;border:0;border-radius:12px;padding:0 18px;min-height:48px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;background:var(--band);color:var(--bandInk);transition:opacity .15s,transform .08s}
+.go:disabled{opacity:.35;cursor:default}
+.go:not(:disabled):active,.cbtn:active,.chip:active{transform:scale(.96)}
+.cbtn:disabled{opacity:.6;cursor:progress}
+.exs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.chip.ex{min-height:38px;padding:4px 14px;font-size:14px}
+.chip.ex[aria-pressed=true]{background:var(--band);color:var(--bandInk);border-color:var(--band)}
 textarea:focus,select:focus,button:focus-visible,.chip:focus-visible,.row:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .btn{background:var(--band);color:var(--bandInk);border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:44px}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -118,8 +135,10 @@ summary{cursor:pointer;font-weight:600}
 .sum strong{font-size:20px}
 .sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;width:100%;background:var(--line)}
 .sbar i{display:block;height:100%}
-.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.lrow .m{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lrow .tile{width:38px;height:38px;border-radius:12px;font-size:21px;grid-row:span 2;align-self:start}
+.lrow .tile::after{width:12px;height:12px}
+.lrow .m{grid-column:2/-1;font-size:14px;color:var(--mute)}
 .lrow>span>button{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 /* vraag */
 .answer{white-space:normal;background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px}
@@ -148,7 +167,7 @@ select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;backgro
 .cta .ic{font-size:30px;line-height:1}.cta b{display:block;font-size:17px}.cta small{opacity:.8;font-size:14px}.cta .arr{margin-left:auto;font-size:22px;opacity:.8}
 .swap{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--s0) 10%,var(--card));border:1px solid color-mix(in srgb,var(--s0) 35%,var(--line))}
 .swap h3{margin:0 0 8px;font-size:15px}.swap p{margin:8px 0 0;font-size:14px;color:var(--mute)}
-.lrow .swap{grid-column:1/-1;margin:4px 0 0;padding:8px 10px}.lrow .swap .chip{font-size:13.5px}
+.lrow .swap{grid-column:2/-1;margin:4px 0 0;padding:8px 10px}.lrow .swap .chip{font-size:13.5px}
 .infolink{display:flex;align-items:center;gap:10px;width:100%;margin:22px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-weight:600;text-align:left}.infolink .arr{margin-left:auto;color:var(--mute)}
 .thead{border-radius:22px;padding:18px;background:color-mix(in srgb,var(--c) 26%,var(--card));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
 .thead h2{font-size:clamp(26px,5vw,36px);margin:4px 0 6px;line-height:1.05}
@@ -243,9 +262,13 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
 
  <section id="t-etiket" hidden>
   <h2>Maaltijd of etiket checken</h2>
-  <p class="muted">Typ de ingrediënten van je maaltijd, of plak de ingrediëntenlijst van een verpakking. Je ziet meteen wat er niet in past en wat je in plaats daarvan kunt gebruiken.</p>
-  <textarea id="lbl" enterkeyhint="done" placeholder="Bijv.: pasta, tomatensaus, parmezaan, basilicum, olijfolie"></textarea>
-  <div class="mybtns"><button class="btn" id="lblGo">Check</button><button class="btn ghost" id="ocrBtn" hidden>📷 Foto van etiket</button><button class="btn ghost" id="lblEx">Voorbeeld maaltijd</button><button class="btn ghost" id="lblEx2">Voorbeeld etiket</button></div>
+  <p class="muted">Zie in één keer welke ingrediënten niet passen, en wat je in plaats daarvan kunt gebruiken.</p>
+  <div class="composer">
+   <label for="lbl" class="vh">Ingrediënten</label>
+   <textarea id="lbl" enterkeyhint="done" placeholder="Typ of plak hier de ingrediënten die je wilt controleren.&#10;&#10;Bijvoorbeeld: pasta, tomatensaus, parmezaan"></textarea>
+   <div class="cbar"><button type="button" class="cbtn" id="ocrBtn" hidden><span class="ic">📷</span><span><b>Foto van etiket</b><small>in plaats van typen</small></span></button><button type="button" class="go" id="lblGo" disabled>Check <span aria-hidden="true">›</span></button></div>
+  </div>
+  <div class="exs"><span class="small muted">Voorbeeld:</span><button type="button" class="chip ex" id="lblEx" aria-pressed="false">🍝 Maaltijd</button><button type="button" class="chip ex" id="lblEx2" aria-pressed="false">🏷️ Etiket</button></div>
   <input type="file" id="ocrFile" accept="image/*" hidden>
   <p class="small muted" id="ocrMsg" role="status" aria-live="polite"></p>
   <p class="small muted" id="ocrTip" hidden>Tip voor iPhone: lukt de foto niet goed? Open de foto, houd je vinger op de tekst, kies "Kopieer" en plak hem hierboven.</p>
@@ -725,11 +748,15 @@ function checkLabel(){
  $('lblOut').innerHTML=`<div class="sum"><span class="pill ${SC[worst][1]}">${esc(verdict)}</span><span>${items.length} ingrediënten${miss?`, ${miss} niet gevonden`:''}</span>
  <div class="sbar">${['0','1','?','2','3'].map(k=>cnt[k]?`<i style="width:${cnt[k]/items.length*100}%;background:var(--s${k==='?'?'q':k})"></i>`:'').join('')}</div></div>
  ${ferm?'<p class="note small">Er staat iets gefermenteerds, gerookts of een smaakversterker in de lijst. Kijk daar extra goed naar.</p>':''}
- ${res.map(r=>`<div class="lrow"><span>${r.e?`<button data-id="${r.e.id}">${esc(r.t)}</button>`:esc(r.t)}</span>${r.e?pill(r.e.c):'<span class="pill">Niet gevonden</span>'}${r.e?`<span class="m">${esc(title(r.e))}${r.e.rem?' · '+esc(r.e.rem):''}</span>${swapHtml(r.e,true)}`:'<span class="m">Staat niet in de SIGHI-lijst. Bij twijfel: test voorzichtig of vraag het je diëtist.</span>'}</div>`).join('')}
+ ${res.map(r=>`<div class="lrow">${r.e?`<span class="tile ic" style="--g:${gcolOf(r.e)};--sc:${SCV[r.e.c]}">${iconOf(r.e)}</span>`:'<span class="tile ic">❔</span>'}<span>${r.e?`<button data-id="${r.e.id}">${esc(r.t)}</button>`:esc(r.t)}</span>${r.e?pill(r.e.c):'<span class="pill">Niet gevonden</span>'}${r.e?`<span class="m">${esc(title(r.e))}${r.e.rem?' · '+esc(r.e.rem):''}</span>${swapHtml(r.e,true)}`:'<span class="m">Staat niet in de SIGHI-lijst. Bij twijfel: test voorzichtig of vraag het je diëtist.</span>'}</div>`).join('')}
  <p class="small muted">Automatische herkenning kan zich vergissen: tik op een ingrediënt om te zien wat er gevonden is. "Kan sporen bevatten" telt niet mee, behalve bij een allergie.</p>`}
-$('lblGo').addEventListener('click',checkLabel);
-$('lblEx').addEventListener('click',()=>{$('lbl').value='pasta, tomatensaus, parmezaan, basilicum, olijfolie, knoflook';checkLabel()});
-$('lblEx2').addEventListener('click',()=>{$('lbl').value='Ingrediënten: tarwebloem, water, zonnebloemolie, suiker, gist, zout, tomatenpuree (12%), emulgator (sojalecithine, E471), conserveermiddel (kaliumsorbaat), aroma, gistextract.';checkLabel()});
+$('lblGo').addEventListener('click',()=>{checkLabel();showResult()});
+const syncGo=()=>{$('lblGo').disabled=!$('lbl').value.trim()};
+$('lbl').addEventListener('input',()=>{syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'))});
+function showResult(){const el=$('lblOut').firstElementChild;if(el&&innerWidth<=700)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function pickEx(btn,txt){$('lbl').value=txt;syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed',b===btn));checkLabel()}
+$('lblEx').addEventListener('click',ev=>pickEx(ev.currentTarget,'pasta, tomatensaus, parmezaan, basilicum, olijfolie, knoflook'));
+$('lblEx2').addEventListener('click',ev=>pickEx(ev.currentTarget,'Ingrediënten: tarwebloem, water, zonnebloemolie, suiker, gist, zout, tomatenpuree (12%), emulgator (sojalecithine, E471), conserveermiddel (kaliumsorbaat), aroma, gistextract.'));
 
 // ---------- foto van etiket (tekstherkenning in de browser met Tesseract.js; de foto verlaat het toestel niet)
 const OCR_ON=true;
@@ -753,7 +780,7 @@ const OCR_ON=true;
     if(OP.worker)o.workerPath=OP.worker;if(OP.core)o.corePath=OP.core;if(OP.lang)o.langPath=OP.lang;ocrW=await Tesseract.createWorker('nld',1,o)}
    msg('Foto voorbereiden…');const c=await prepImg(f);msg('Tekst lezen…');const {data}=await ocrW.recognize(c);const t=cleanOcr(data.text||'');
    if(t.replace(/[^a-zà-ÿ]/gi,'').length<4){msg('Er is geen leesbare tekst gevonden. Probeer een scherpe foto, recht van voren, met goed licht en alleen de ingrediëntenlijst in beeld.');$('ocrTip').hidden=false;return}
-   $('lbl').value=t;checkLabel();msg('Gelezen. Kijk de tekst na: klopt er iets niet, pas het aan en tik opnieuw op Check.');$('ocrTip').hidden=false}
+   $('lbl').value=t;syncGo();document.querySelectorAll('.chip.ex').forEach(b=>b.setAttribute('aria-pressed','false'));checkLabel();showResult();msg('Gelezen. Kijk de tekst na: klopt er iets niet, pas het aan en tik opnieuw op Check.');$('ocrTip').hidden=false}
   catch(e){console.warn(e);msg(navigator.onLine?'Het lezen van de foto lukte niet. Probeer het nog eens, of typ of plak de tekst.':'Je bent offline. De eerste keer heeft de fotoherkenning internet nodig.');$('ocrTip').hidden=false}
   finally{btn.disabled=false}}
  if(OCR_ON){$('ocrBtn').hidden=false;$('ocrBtn').addEventListener('click',()=>$('ocrFile').click());
