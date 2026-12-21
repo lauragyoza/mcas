@@ -1,5 +1,5 @@
 // Offline-ondersteuning: eerst netwerk (altijd de nieuwste versie), anders de bewaarde kopie.
-const C='histamine-5345a540';
+const C='histamine-3ff49dc1';
 const PRE=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png','favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
